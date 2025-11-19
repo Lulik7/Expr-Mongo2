@@ -1,0 +1,16 @@
+import mongoose from 'mongoose';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://lulikartik7_db_user:B0ZMsqAEhEdAHlkd@cluster0.xlta89f.mongodb.net/?appName=Cluster0';
+export const connectToDatabase = async () => {
+    try {
+        await mongoose.connect(MONGODB_URI);
+        console.log('Connected to MongoDB mflix database');
+    }
+    catch (error) {
+        console.error('MongoDB connection error:', error);
+        process.exit(1);
+    }
+};
+export const disconnectFromDatabase = async () => {
+    await mongoose.disconnect();
+    console.log('Disconnected from MongoDB');
+};
